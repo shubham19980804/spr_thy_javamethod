@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>even odd</title>
+</head>
+<body>
+<form method="post" th:action="@{/button1}" th:object="${mservice}">
+    <input type="text" th:field="*{numbers}" placeholder="enter list of nos. here">
+    
+    <button type="submit">click to separate even and odd</button>
+</form>
+
+<div th:if="${evenNumbers != null}">
+<h2>Even numbers</h2>
+<ul>
+<li th:each="num : ${evenNumbers}" th:text="${num}"></li>
+</ul>
+</div>
+
+<div id=evenodd th:if="${oddNumbers != null}">
+<h2>odd numbers</h2>
+<ul>
+<li th:each="num : ${oddNumbers}" th:text="${num}"></li>
+</ul>
+</div>
+<form method="post" th:action="@{/button2}" th:object="${mservice}">
+<input type="text" th:field="*{characters}" placeholder="enter list of chars. here">
+<button type="submit" > click to sepaarate vowels and consonants</button>
+</form>
+
+
+<div th:if="${vowels != null}">
+        <h3>Vowels</h3>
+        <ul>
+            <li th:each="sd : ${vowels}" th:text="${sd}"></li>
+        </ul>
+    </div>
+
+<div  th:if = "${consonants != null } " >
+<h2>consonants</h2>
+<ul>
+<li th:each="ds: ${consonants}" th:text="${ds}"></li>
+</ul>
+
+</div>
+<div >
+<form method="post" th:action="@{/button3}" th:object="${mservice}">
+<textarea th:field="*{textAreaString}"  placeholder="Write a paragraph here" rows="4" cols="50"></textarea>
+<button type="submit">count characters</button>
+</form>
+</div>
+ <div th:if="${cnt != null}">
+        <h2>Character count is:</h2>
+        <p th:text="${cnt}"></p>
+</div>
+<div><form method="get" th:action="@{/reset}" >
+
+<button type=submit  >reset</button>
+</form>
+</div>
+		
+		<div>
+		<form method="post" th:action="@{/button4}" th:object="${mservice}">
+		<input type="text" th:field="*{String1}" placeholder="1st String">
+		<input type="text" th:field="*{String2}" placeholder="2nd string" > 
+		<button type="submit" >concat two strings</button>
+		</form>
+		</div>
+		 
+		<div>
+		<p  th:text="${concatenatedString}"> </p>
+		</div>
+<div>
+<form method="post" id="mainForm" th:object="${mservice}">
+  <input type="text" th:field="*{String3}" placeholder="3rd String">
+
+<button type="button" onclick="setFormAction('/button5'); this.form.submit();">Reverse the string</button>
+</form>
+
+
+</div>
+
+<div th:if="${reversedStringList != null}">
+    <h2>Reversed String List:</h2>
+    <ul>
+        <li th:each="str : ${reversedStringList}" th:text="${str}"></li>
+    </ul>
+</div>
+
+
+<script>
+function setFormAction(action){
+	document.getElementById('mainForm').action=action;
+}
+
+</script>
+</body>
+</html>
